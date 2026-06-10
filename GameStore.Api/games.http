@@ -1,0 +1,32 @@
+GET http://localhost:5275/games
+
+###
+GET http://localhost:5275/games/2
+
+###
+POST http://localhost:5275/games
+Content-Type: application/json
+
+{
+    "name": "Street Fighter I Turbo",
+    "genreId": 1,
+    "price": 39.99,
+    "releaseDate": "1998-05-12"
+}
+
+###
+PUT http://localhost:5275/games/2 
+Content-Type: application/json
+
+{
+    "name": "Street Fighter II Turbo",
+    "genreId": 1,
+    "price": 59.99,
+    "releaseDate": "2007-09-15"
+}
+
+###
+DELETE http://localhost:5275/games/3
+
+###
+GET http://localhost:5275/genres

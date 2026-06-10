@@ -1,0 +1,364 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --purple-50:  #EEEDFE;
+  --purple-100: #CECBF6;
+  --purple-200: #AFA9EC;
+  --purple-400: #7F77DD;
+  --purple-600: #534AB7;
+  --purple-800: #3C3489;
+  --purple-900: #26215C;
+
+  --gray-50:  #F1EFE8;
+  --gray-100: #D3D1C7;
+  --gray-200: #B4B2A9;
+  --gray-400: #888780;
+  --gray-600: #5F5E5A;
+  --gray-800: #444441;
+  --gray-900: #2C2C2A;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--gray-900);
+  color: var(--gray-50);
+  min-height: 100vh;
+}
+
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+
+/* ── Header ── */
+.app-header {
+  background: var(--gray-800);
+  border-bottom: 1px solid var(--gray-600);
+  padding: 0 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon {
+  width: 28px;
+  height: 28px;
+  color: var(--purple-400);
+}
+
+.brand-name {
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--gray-50);
+}
+
+/* ── Main content area ── */
+.app-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 2rem 1.5rem;
+  flex: 1;
+}
+
+/* ── Buttons ── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--purple-600);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 0.5rem 1.1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+  text-decoration: none;
+}
+.btn-primary:hover { background: var(--purple-400); color: #fff; }
+.btn-primary svg { width: 16px; height: 16px; }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--gray-200);
+  border: 1px solid var(--gray-600);
+  border-radius: var(--radius-md);
+  padding: 0.5rem 1.1rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+.btn-secondary:hover { border-color: var(--gray-400); color: var(--gray-50); }
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s;
+  text-decoration: none;
+}
+.btn-icon.edit {
+  background: var(--purple-900);
+  color: var(--purple-200);
+}
+.btn-icon.edit:hover { background: var(--purple-800); color: var(--purple-100); }
+.btn-icon.delete {
+  background: rgba(162, 45, 45, 0.25);
+  color: #f09595;
+}
+.btn-icon.delete:hover { background: rgba(162, 45, 45, 0.45); }
+.btn-icon svg { width: 16px; height: 16px; }
+
+/* ── Error banner ── */
+.error-banner {
+  background: rgba(162, 45, 45, 0.18);
+  border: 1px solid rgba(162, 45, 45, 0.45);
+  color: #f5a5a5;
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 1rem;
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ── Game Form ── */
+.form-card {
+  background: var(--gray-800);
+  border: 1px solid var(--gray-600);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  margin-bottom: 2rem;
+}
+
+.form-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--gray-50);
+  margin-bottom: 1.25rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+
+.form-label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gray-400);
+}
+
+.form-input {
+  background: var(--gray-900);
+  border: 1px solid var(--gray-600);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.75rem;
+  font-size: 0.9rem;
+  color: var(--gray-50);
+  outline: none;
+  transition: border-color 0.15s;
+  width: 100%;
+  /* Fix select arrow color in dark theme */
+  -webkit-appearance: none;
+  appearance: none;
+}
+.form-input:focus { border-color: var(--purple-400); }
+.form-input::placeholder { color: var(--gray-400); }
+
+/* Re-enable native select arrow */
+select.form-input {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888780' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2.25rem;
+}
+
+/* Fix date input icon tint */
+input[type="date"].form-input::-webkit-calendar-picker-indicator {
+  filter: invert(0.6);
+  cursor: pointer;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+/* ── Game List ── */
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.list-title {
+  font-size: 0.85rem;
+  color: var(--gray-400);
+  font-weight: 500;
+}
+
+.game-count {
+  background: var(--purple-900);
+  color: var(--purple-200);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 99px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gray-600);
+}
+
+.game-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  min-width: 560px;
+}
+
+.game-table thead {
+  background: var(--gray-800);
+}
+
+.game-table th {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--gray-400);
+  border-bottom: 1px solid var(--gray-600);
+}
+
+.game-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--gray-800);
+  color: var(--gray-100);
+  vertical-align: middle;
+}
+
+.game-table tbody tr { background: var(--gray-900); transition: background 0.12s; }
+.game-table tbody tr:hover { background: var(--gray-800); }
+.game-table tbody tr:last-child td { border-bottom: none; }
+
+.game-name { font-weight: 500; color: var(--gray-50); }
+
+.genre-badge {
+  display: inline-block;
+  background: var(--purple-900);
+  color: var(--purple-200);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+
+.price { font-weight: 600; color: var(--purple-200); }
+
+.date { color: var(--gray-400); font-size: 0.85rem; }
+
+.actions { display: flex; gap: 6px; }
+
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--gray-400);
+  background: var(--gray-800);
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--gray-600);
+}
+.empty-state svg { width: 40px; height: 40px; margin-bottom: 1rem; opacity: 0.4; display: block; margin-left: auto; margin-right: auto; }
+.empty-state p { font-size: 0.95rem; }
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .app-main { padding: 1.25rem 1rem; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-grid .form-group[style*="1 / -1"] { grid-column: 1; }
+  .game-table th, .game-table td { padding: 0.75rem 0.6rem; }
+  .list-header { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+}
+
+/* ── Delete Modal ── */
+.modal-card {
+  background: var(--gray-800);
+  border: 1px solid var(--gray-600);
+  border-radius: var(--radius-lg);
+  color: var(--gray-50);
+}
+
+.modal-card .modal-header {
+  border-bottom: 1px solid var(--gray-600);
+  padding: 1.25rem 1.5rem;
+}
+
+.modal-card .modal-title {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--gray-50);
+}
+
+.modal-card .modal-body {
+  padding: 1.25rem 1.5rem;
+  color: var(--gray-200);
+}
+
+.modal-card .modal-body strong {
+  color: var(--gray-50);
+}
+
+.modal-card .modal-footer {
+  border-top: 1px solid var(--gray-600);
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.btn-danger {
+  background: rgba(162, 45, 45, 0.85);
+  color: #ffd5d5;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 0.5rem 1.1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-danger:hover { background: rgba(162, 45, 45, 1); }
